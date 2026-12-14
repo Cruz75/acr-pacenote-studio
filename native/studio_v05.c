@@ -2,6 +2,7 @@
  * studio_v05.dll — All-in-One Native Engine for ACR Pacenote Studio v0.5.0-beta (UE4SS mod)
  * Zero external dependencies (WinSock2 + WinMM + Shell32 + User32 + static /MT CRT):
  *   1. Embedded HTTP + SSE server on 0.0.0.0:47841 (web/, IPC, Profiles, Custom Audio, Universal Voice Packs & Prefs)
+ *      Every request passes check_request(): only the editor is served, and other devices need the access code
  *   2. Native Gapless Windows WAV Audio Queue Engine (waveOut):
  *      - Drains consecutive queued clips into ONE contiguous 16-bit mono PCM buffer (0 ms gap between tokens!)
  *      - Supports 8/16/24-bit PCM & 32-bit IEEE float WAV, mono/stereo, automatic resampling when rates differ
@@ -23,6 +24,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define _CRT_SECURE_NO_WARNINGS
+#define _CRT_RAND_S
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
@@ -339,6 +341,8 @@ static void migrate_old_data(void) {
 }
 
 /* Once per game session, before the server starts. Not in DllMain: too much work for the loader lock. */
+static void lan_code_load(void);
+
 static void prepare_data_dir(void) {
     static volatile LONG done = 0;
     if (InterlockedCompareExchange(&done, 1, 0) != 0) return;
@@ -349,6 +353,7 @@ static void prepare_data_dir(void) {
     ensure_dir_a(g_packs_dir);
     ensure_dir_a(g_lang_dir);
     migrate_old_data();
+    lan_code_load();
     /* Clear stale IPC command files from previous game sessions */
     DeleteFileA(g_cmd_file);
     DeleteFileA(g_audio_cmd_file);
@@ -1779,6 +1784,7 @@ static void send_response(SOCKET s, int code, const char *status, const char *ct
         "Content-Type: %s\r\n"
         "Content-Length: %zu\r\n"
         "Cache-Control: no-store\r\n"
+        "X-Frame-Options: DENY\r\n"
         "Connection: close\r\n\r\n",
         code, status, ctype, body_len);
     send_all(s, hdr, hlen);
@@ -1797,6 +1803,126 @@ static const char *mime_for_path(const char *p) {
     if (_stricmp(ext, ".ico")  == 0) return "image/x-icon";
     if (_stricmp(ext, ".png")  == 0) return "image/png";
     return "application/octet-stream";
+}
+
+/* ---------- Who may talk to the server ----------
+ * The game, the bar, the keys and the device buttons never come through here: they call the DLL directly.
+ *   - Host and Origin must be our own address: a web site open in the browser is refused, also when it makes its own
+ *     name point to this PC (DNS rebinding).
+ *   - Another device needs the access code. It is inside the address given by the tablet button of the editor and
+ *     is then kept in a cookie. Delete lan_code.txt and restart the game to have a new one. */
+
+#define LAN_CODE_LEN 8
+static const char LAN_ABC[] = "abcdefghjkmnpqrstuvwxyz23456789";   /* without 0 o 1 i l: it may be typed by hand */
+static char g_lan_code[LAN_CODE_LEN + 1];   /* empty = other devices stay out */
+
+static void lan_code_load(void) {
+    char path[MAX_PATH_BUF], code[LAN_CODE_LEN + 1] = {0};
+    size_t len = 0;
+    _snprintf(path, sizeof(path) - 1, "%s\\lan_code.txt", g_studio_dir); path[sizeof(path) - 1] = '\0';
+    char *raw = read_entire_file(path, &len);
+    if (raw && len >= LAN_CODE_LEN && strspn(raw, LAN_ABC) == LAN_CODE_LEN) {
+        memcpy(g_lan_code, raw, LAN_CODE_LEN);
+        free(raw);
+        return;
+    }
+    free(raw);
+    for (int i = 0; i < LAN_CODE_LEN; i++) {
+        unsigned int r;
+        if (rand_s(&r) != 0) return;
+        code[i] = LAN_ABC[r % (sizeof(LAN_ABC) - 1)];
+    }
+    memcpy(g_lan_code, code, LAN_CODE_LEN);
+    write_entire_file(path, code, LAN_CODE_LEN);
+}
+
+/* Value of a header, 0 if missing. Does not look past hdr_end. */
+static int get_header(const char *buf, const char *hdr_end, const char *name, char *out, size_t out_sz) {
+    size_t nlen = strlen(name);
+    const char *p = strstr(buf, "\r\n");
+    out[0] = '\0';
+    while (p && p < hdr_end) {
+        p += 2;
+        const char *eol = strstr(p, "\r\n");
+        if (!eol) return 0;
+        if ((size_t)(eol - p) > nlen && _strnicmp(p, name, nlen) == 0 && p[nlen] == ':') {
+            const char *v = p + nlen + 1;
+            while (v < eol && (*v == ' ' || *v == '\t')) v++;
+            size_t n = (size_t)(eol - v);
+            if (n >= out_sz) n = out_sz - 1;
+            memcpy(out, v, n); out[n] = '\0';
+            return 1;
+        }
+        p = eol;
+    }
+    return 0;
+}
+
+static int code_is(const char *s) {
+    return g_lan_code[0] && strncmp(s, g_lan_code, LAN_CODE_LEN) == 0 &&
+           (s[LAN_CODE_LEN] == '\0' || s[LAN_CODE_LEN] == ';' || s[LAN_CODE_LEN] == '&' || s[LAN_CODE_LEN] == ' ');
+}
+
+enum { REQ_REFUSED = 0, REQ_OK, REQ_NEED_CODE, REQ_CODE_GIVEN };
+
+/* *local = the request comes from this PC, through 127.0.0.1 */
+static int check_request(SOCKET s, const char *buf, const char *hdr_end, int *local) {
+    struct sockaddr_in peer, me;
+    int plen = sizeof(peer), mlen = sizeof(me);
+    char host[128], origin[160], site[32], cookie[2048], ip[64] = {0}, want[96], want_origin[112];
+    *local = 0;
+    if (getpeername(s, (struct sockaddr *)&peer, &plen) != 0 || getsockname(s, (struct sockaddr *)&me, &mlen) != 0) return REQ_REFUSED;
+    *local = (ntohl(peer.sin_addr.s_addr) >> 24) == 127;
+
+    if (!inet_ntop(AF_INET, &me.sin_addr, ip, sizeof(ip))) return REQ_REFUSED;
+    _snprintf(want, sizeof(want) - 1, "%s:%d", ip, STUDIO_PORT); want[sizeof(want) - 1] = '\0';
+    if (!get_header(buf, hdr_end, "Host", host, sizeof(host))) return REQ_REFUSED;
+    if (strcmp(host, want) != 0) {
+        char lh[32];
+        _snprintf(lh, sizeof(lh) - 1, "localhost:%d", STUDIO_PORT); lh[sizeof(lh) - 1] = '\0';
+        if (!*local || _stricmp(host, lh) != 0) return REQ_REFUSED;
+    }
+    if (get_header(buf, hdr_end, "Origin", origin, sizeof(origin))) {
+        _snprintf(want_origin, sizeof(want_origin) - 1, "http://%s", host); want_origin[sizeof(want_origin) - 1] = '\0';
+        if (_stricmp(origin, want_origin) != 0) return REQ_REFUSED;
+    }
+    const char *path = strchr(buf, ' ');
+    path = path ? path + 1 : buf;
+    /* Images and scripts asked by another site carry no Origin, but the browser says where they come from */
+    if (strncmp(path, "/api/", 5) == 0 && get_header(buf, hdr_end, "Sec-Fetch-Site", site, sizeof(site)) &&
+        strcmp(site, "same-origin") != 0 && strcmp(site, "none") != 0) return REQ_REFUSED;
+
+    if (*local) return REQ_OK;
+    if (strncmp(buf, "GET /?k=", 8) == 0 && code_is(buf + 8)) return REQ_CODE_GIVEN;
+    if (get_header(buf, hdr_end, "Cookie", cookie, sizeof(cookie))) {
+        for (const char *p = cookie; p; ) {
+            while (*p == ' ') p++;
+            if (strncmp(p, "acrps=", 6) == 0 && code_is(p + 6)) return REQ_OK;
+            p = strchr(p, ';');
+            if (p) p++;
+        }
+    }
+    return REQ_NEED_CODE;
+}
+
+static void send_refusal(SOCKET s, int verdict) {
+    if (verdict == REQ_CODE_GIVEN) {
+        char hdr[320];
+        int n = _snprintf(hdr, sizeof(hdr) - 1,
+            "HTTP/1.1 302 Found\r\n"
+            "Location: /\r\n"
+            "Set-Cookie: acrps=%s; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict\r\n"
+            "Cache-Control: no-store\r\n"
+            "Content-Length: 0\r\n"
+            "Connection: close\r\n\r\n", g_lan_code);
+        send_all(s, hdr, n);
+    } else {
+        const char *msg = verdict == REQ_NEED_CODE
+            ? "ACR Pacenote Studio\n\nOpen the address shown by the tablet button of the editor on the PC: it contains the access code.\n"
+              "Apri l'indirizzo mostrato dal pulsante tablet dell'editor sul PC: contiene il codice di accesso.\n"
+            : "Forbidden";
+        send_response(s, 403, "Forbidden", "text/plain; charset=utf-8", msg, strlen(msg));
+    }
 }
 
 /* ---------- SSE Streaming ---------- */
@@ -1865,6 +1991,7 @@ static DWORD WINAPI client_thread(LPVOID param) {
 
     char *hdr_end = NULL;
     size_t content_len = 0;
+    int verdict = REQ_REFUSED, local = 0;
     while (used + 1 < cap) {
         int n = recv(s, buf + used, (int)(cap - used - 1), 0);
         if (n <= 0) break;
@@ -1873,6 +2000,8 @@ static DWORD WINAPI client_thread(LPVOID param) {
         if (!hdr_end) {
             hdr_end = strstr(buf, "\r\n\r\n");
             if (hdr_end) {
+                verdict = check_request(s, buf, hdr_end, &local);
+                if (verdict != REQ_OK) break;   /* the body of a refused request is not even read */
                 const char *cl = strstr(buf, "Content-Length:");
                 if (!cl) cl = strstr(buf, "content-length:");
                 if (cl && cl < hdr_end) content_len = (size_t)strtoul(cl + 15, NULL, 10);
@@ -1894,6 +2023,7 @@ static DWORD WINAPI client_thread(LPVOID param) {
     }
 
     if (!hdr_end) { free(buf); closesocket(s); return 0; }
+    if (verdict != REQ_OK) { send_refusal(s, verdict); free(buf); closesocket(s); return 0; }
 
     char method[16] = {0}, raw_url[512] = {0};
     if (sscanf(buf, "%15s %511s", method, raw_url) != 2) { free(buf); closesocket(s); return 0; }
@@ -1908,12 +2038,13 @@ static DWORD WINAPI client_thread(LPVOID param) {
     }
 
     if (strcmp(raw_url, "/api/info") == 0) {
-        char ip[64], esc_dir[MAX_PATH_BUF * 2], resp[2048];
+        char ip[64], key[16] = {0}, esc_dir[MAX_PATH_BUF * 2], resp[2048];
         get_lan_ip(ip, sizeof(ip));
+        if (g_lan_code[0]) _snprintf(key, sizeof(key) - 1, "/?k=%s", g_lan_code);
         json_escape_str(g_studio_dir, esc_dir, sizeof(esc_dir));
         int rlen = _snprintf(resp, sizeof(resp) - 1,
-            "{\"version\":\"%s\",\"port\":%d,\"lanUrl\":\"http://%s:%d\",\"localUrl\":\"http://127.0.0.1:%d\",\"studioDir\":\"%s\",\"gapless\":true}",
-            STUDIO_VERSION, STUDIO_PORT, ip, STUDIO_PORT, STUDIO_PORT, esc_dir);
+            "{\"version\":\"%s\",\"port\":%d,\"lanUrl\":\"http://%s:%d%s\",\"localUrl\":\"http://127.0.0.1:%d\",\"studioDir\":\"%s\",\"gapless\":true}",
+            STUDIO_VERSION, STUDIO_PORT, ip, STUDIO_PORT, key, STUDIO_PORT, esc_dir);
         send_response(s, 200, "OK", "application/json; charset=utf-8", resp, (size_t)rlen);
 
     } else if (strcmp(raw_url, "/api/window/style") == 0 && strcmp(method, "GET") == 0) {
@@ -2040,7 +2171,9 @@ static DWORD WINAPI client_thread(LPVOID param) {
 
     } else if (strcmp(raw_url, "/api/rec/test") == 0 && strcmp(method, "POST") == 0) {
         char err[160] = {0}, resp[256];
-        int ok = rec_test("Segnalibro_0_0", err, sizeof(err));
+        int ok = 0;
+        if (local) ok = rec_test("Segnalibro_0_0", err, sizeof(err));
+        else strcpy(err, "the microphone test works only on the PC");   /* nobody listens to the room from another device */
         int rlen = _snprintf(resp, sizeof(resp) - 1, "{\"ok\":%s,\"id\":\"Segnalibro_0_0\",\"error\":\"%s\"}", ok ? "true" : "false", ok ? "" : err);
         send_response(s, 200, "OK", "application/json; charset=utf-8", resp, (size_t)rlen);
 

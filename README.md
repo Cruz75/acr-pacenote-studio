@@ -36,7 +36,7 @@ The full manuals (English and Italian, PDF) are in the release. The `.zip` is fo
 
 ## Network
 
-The editor is a small web server inside the game, on port 47841. It listens on your local network too, so that you can open it from a tablet or phone, and **it has no password**. If Windows asks whether to allow network access and you only use the PC, refuse. Allow it only on private networks you trust.
+The editor is a small web server inside the game, on port 47841. It listens on your local network too, so that you can open it from a tablet or phone. Requests from web sites are refused, and other devices get in only with the address given by the 📱 button of the editor, **which contains an access code**: give it only to people you want to let in. To change the code delete `%LOCALAPPDATA%\PacenoteStudio\lan_code.txt` and restart the game. The connection is not encrypted. If Windows asks whether to allow network access and you only use the PC, refuse. Allow it only on private networks you trust.
 
 The optional AI voice sends the text of your phrases to the service you choose (ElevenLabs, OpenAI or a local server), with your own key.
 
@@ -74,6 +74,6 @@ Editor delle note del navigatore di **Assetto Corsa Rally**: modifichi le note d
 
 **Installazione:** chiudi il gioco, scarica `ACRPacenoteStudio-Setup.exe` da [Releases](../../releases), avvialo e premi Installa. Poi entra in una prova, premi **F11** e **OPEN EDITOR**. L'installer non è firmato: se Windows avvisa, procedi solo se l'hai scaricato da questa pagina. Il manuale in italiano è nella release; le altre istruzioni sono in `dist/LEGGIMI.txt`.
 
-**Rete:** l'editor è raggiungibile anche dalla rete locale (per tablet e telefono) e **non ha password**. Se usi solo il PC, rifiuta l'accesso alla rete quando Windows lo chiede.
+**Rete:** l'editor è raggiungibile anche dalla rete locale (per tablet e telefono), ma solo con l'indirizzo del pulsante 📱, **che contiene un codice di accesso**: dallo solo a chi vuoi far entrare. Per cambiarlo elimina `%LOCALAPPDATA%\PacenoteStudio\lan_code.txt` e riavvia il gioco. Il collegamento non è cifrato. Se usi solo il PC, rifiuta l'accesso alla rete quando Windows lo chiede.
 
 **Licenza:** gratuito, PolyForm Noncommercial 1.0.0. Puoi usarlo, modificarlo e condividerlo per scopi non commerciali; non puoi venderlo.

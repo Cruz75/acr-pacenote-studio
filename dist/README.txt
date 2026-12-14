@@ -65,7 +65,10 @@ delete them.
 
 Windows may ask whether to allow network access. It is only needed to open the
 editor from a tablet or phone: if you only use the PC, refuse. If you allow it,
-do so only on private networks you trust: the editor has no password.
+do so only on private networks you trust. Other devices get in only with the
+address given by the phone button of the editor, which contains a code: give it
+only to people you want to let in. To change it delete
+%LOCALAPPDATA%\PacenoteStudio\lan_code.txt and restart the game.
 
 
 FIRST USE

@@ -71,7 +71,10 @@ puoi eliminarle.
 
 Windows può chiedere se consentire l'accesso alla rete. Serve solo per aprire
 l'editor da tablet o telefono: se usi solo il PC, rifiuta. Se lo consenti, fallo
-solo su reti private di cui ti fidi: l'editor non ha password.
+solo su reti private di cui ti fidi. Gli altri dispositivi entrano solo con
+l'indirizzo del pulsante del telefono nell'editor, che contiene un codice: dallo
+solo a chi vuoi far entrare. Per cambiarlo elimina
+%LOCALAPPDATA%\PacenoteStudio\lan_code.txt e riavvia il gioco.
 
 
 PRIMO UTILIZZO
