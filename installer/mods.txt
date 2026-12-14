@@ -1,0 +1,1 @@
+; Mods with an enabled.txt file in their folder start by themselves: no line is needed here.

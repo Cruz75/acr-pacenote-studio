@@ -1,0 +1,10 @@
+# Built by installer\build_installer.ps1: published in Releases, not in the repository
+dist/*.zip
+dist/*.exe
+dist/SHA256SUMS.txt
+*.obj
+*.exp
+*.lib
+*.pdf
+tools/game_dir.local.txt
+node_modules/

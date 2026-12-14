@@ -1,0 +1,185 @@
+ACR PACENOTE STUDIO v0.5.0-beta - VERSIONE DI PROVA
+===================================================
+
+Editor per le note del navigatore di Assetto Corsa Rally: modifichi le note
+delle prove speciali su una mappa 2D e usi la voce del gioco, la tua o un
+Voice Pack. È una beta: qualcosa può non funzionare o far chiudere il gioco.
+
+Progetto NON UFFICIALE, non affiliato né approvato da Supernova Games Studios,
+Kunos Simulazioni, 505 Games o Valve. Modifica il gioco mentre è in esecuzione e
+le condizioni d'uso del gioco non lo consentono senza il permesso scritto di 505
+Games: lo usi a tuo rischio.
+
+Gratuito. Licenza: PolyForm Noncommercial 1.0.0 (LICENSE.md). I componenti di
+altri hanno la loro licenza (file LICENZA_*.txt).
+
+
+LINGUA
+------
+L'editor si apre in inglese: il pulsante con la bandierina, in alto, lo passa in
+italiano e la scelta resta. I nomi dei pulsanti qui sotto sono quelli italiani.
+La barra e i messaggi dentro il gioco sono solo in inglese. Per tradurre
+l'editor in un'altra lingua vedi la sezione LANGUAGES di README.txt.
+
+
+COSA SERVE
+----------
+- Windows 10/11 e Assetto Corsa Rally (Steam), aggiornato.
+- Nient'altro. UE4SS, il componente che carica i mod, lo aggiunge l'installer se
+  nel gioco manca. ACR Daily non serve; se lo usi, i due convivono.
+
+
+INSTALLAZIONE
+-------------
+Con l'installer (consigliato):
+1. Chiudi il gioco.
+2. Avvia ACRPacenoteStudio-Setup.exe e premi Installa. Trova il gioco da solo.
+   L'installer non è firmato, quindi Windows può mostrare "PC protetto da
+   Windows": premi "Ulteriori informazioni" > "Esegui comunque", ma solo se hai
+   preso il file dalla fonte ufficiale.
+3. Avvia il gioco.
+Un UE4SS già presente non viene mai modificato.
+
+AGGIORNARE: fai la stessa cosa, senza disinstallare prima. L'installer toglie la
+versione che avevi (dalla 0.4 in poi) e al primo avvio del gioco ritrovi profili,
+registrazioni, Voice Pack, segnalibri e impostazioni come li avevi lasciati. Chiudi
+anche la finestra dell'editor, se è rimasta aperta.
+
+Con lo .zip, solo se il gioco ha già UE4SS (esiste la cartella
+acr\Binaries\Win64\ue4ss\Mods):
+1. Chiudi il gioco.
+2. Tasto destro sullo .zip > Proprietà. Se in basso c'è la casella
+   "Sblocca", spuntala e premi OK. Poi estrai lo .zip.
+3. In Steam: tasto destro su Assetto Corsa Rally > Gestisci > Sfoglia i file
+   locali. Da lì apri acr\Binaries\Win64\ue4ss\Mods
+4. Copia qui dentro l'intera cartella PacenoteStudio.
+   Il risultato deve essere:
+   ...\ue4ss\Mods\PacenoteStudio\enabled.txt
+5. Se hai una versione precedente dello Studio, elimina da Mods la sua cartella
+   (ACRPacenoteStudio..., per esempio ACRPacenoteStudioV042) e, se c'è, la sua
+   riga in Mods\mods.txt. I tuoi dati non sono lì: li ritrovi al primo avvio.
+6. Avvia il gioco.
+
+Se lo Studio non compare più dopo che hai tolto ACR Daily, o spento le sue auto
+reali nel gioco: ACR Daily ha tolto l'UE4SS che aveva installato. Riavvia
+l'installer dello Studio.
+
+I dati stanno in %LOCALAPPDATA%\PacenoteStudio, uguale per tutte le versioni. Fino
+alla 0.43.0 ogni versione aveva una cartella sua (ACRPacenoteStudioV041, V042...):
+quelle cartelle vengono copiate, non svuotate. Quando hai controllato che c'è tutto
+puoi eliminarle.
+
+Windows può chiedere se consentire l'accesso alla rete. Serve solo per aprire
+l'editor da tablet o telefono: se usi solo il PC, rifiuta. Se lo consenti, fallo
+solo su reti private di cui ti fidi: l'editor non ha password.
+
+
+PRIMO UTILIZZO
+--------------
+1. Entra in una prova speciale. In un angolo compare "PS 0.5" con il nome del
+   profilo attivo ("Stock" = note originali).
+2. Premi F11 e poi "OPEN EDITOR".
+3. Crea un tuo profilo con "+ Profilo": le note originali restano in "Stock".
+4. Modifica una nota, premi "Applica Live", poi "Salva Profilo".
+
+Tasti in gioco:
+  F11       apre o chiude la barra
+  Alt+F6    aggiunge un segnalibro nel punto in cui sei
+  Ctrl+F6   aggiunge un segnalibro e registra un tuo commento a voce;
+            premilo di nuovo per finire (si ferma da solo dopo 20 secondi)
+  Alt+F9    ricarica il mod
+
+Con un pulsante del volante (novità della 0.5): nell'editor premi il pulsante con
+il gamepad, in alto, poi "Assegna" e il pulsante che vuoi su volante, pulsantiera,
+cambio o gamepad. La tastiera continua a funzionare. Scegline uno che nel gioco
+non usi. Se la periferica non viene vista, Windows la tratta come una tastiera:
+impostala nel suo programma perché invii Alt+F6 o Ctrl+F6.
+
+L'icona nell'angolo mostra sempre il nome del profilo. Il pallino è verde con la
+voce del gioco, arancio in Ibrida, rosa in 100% Custom. Un asterisco dopo il nome
+vuol dire che note, voce o Presto/Tardi non sono come li hai salvati.
+
+Segnalibri (le stelle gialle): nell'editor, "Segnalibri" in alto sulla mappa.
+Da lì li commenti per iscritto o a voce, li riascolti e li elimini. Si salvano
+da soli, prova per prova.
+Prima di guidare scegli lì il microfono di Ctrl+F6 e premi "Prova": quello
+predefinito di Windows potrebbe non essere quello giusto.
+
+Presto / Normale / Tardi (in alto sulla mappa) anticipa o ritarda tutte le
+chiamate della prova. Il cursore accanto è la velocità a cui vai di solito.
+
+Segui (novità della 0.43): mentre guidi, l'elenco delle note scorre da solo e
+tiene evidenziata quella che il navigatore sta dicendo. Quando ti fermi resta
+sulla nota del punto in cui sei: cliccala per correggerla. Si spegne con il
+pulsante "Segui" sopra l'elenco.
+
+Note automatiche (novità della 0.42): dentro una prova premi "Note automatiche"
+sopra l'elenco delle note. Scegli uno stile, guarda l'anteprima sulla mappa e
+premi "Crea note": sono un punto di partenza da rifinire. In "Personalizza"
+decidi cosa dire e cosa no. Ctrl+Z annulla, "Stock" rimette le originali.
+Provale con calma prima di andare forte: "chiude", "apre" e "frena" possono
+mancare o essere sbagliati.
+
+Modalità voce (decide quali chiamate puoi usare; le altre hanno un lucchetto):
+  Voce Gioco    solo il navigatore del gioco: cancelli, sposti, anticipi e
+                aggiungi le sue chiamate
+  Ibrida        navigatore del gioco + i tuoi audio
+  100% Custom   solo i tuoi audio; il navigatore del gioco è spento, anche nel
+                countdown di partenza
+Nelle note, i blocchi barrati con l'altoparlante spento non si sentono nella
+modalità scelta: non vengono cancellati.
+Il pacchetto non contiene Voice Pack: puoi crearne uno da "Voice Packs".
+
+La voce AI è facoltativa e richiede un tuo servizio (ElevenLabs, OpenAI o un
+server locale). Usa solo la tua voce, voci sintetiche o di chi è d'accordo.
+
+
+COSA PROVARE
+------------
+[ ] Se avevi una versione precedente: profili, audio, Voice Pack, segnalibri e
+    lingua dell'editor ci sono, e in Windows > App c'è un solo Pacenote Studio
+[ ] L'icona "PS 0.5" mostra il nome del tuo profilo in ogni modalità voce
+[ ] Con la barra F11 aperta i pulsanti dei menu del gioco si cliccano, e anche
+    dopo averla chiusa
+[ ] Segnalibro e nota vocale da un pulsante del volante, mentre guidi
+[ ] La mappa mostra il tracciato, anche in una prova Reverse o Cut
+[ ] Una nota modificata viene letta giusta e al momento giusto in gara
+[ ] "Segui": mentre guidi, la nota evidenziata è quella che senti
+[ ] Con "Presto" le chiamate arrivano prima, con "Tardi" dopo
+[ ] "Note automatiche": crei le note di una prova e le senti in gara; quali
+    curve sono sbagliate, mancano o sono di troppo?
+[ ] Ctrl+F6 mentre guidi: in un angolo compare REC, e nell'editor ritrovi il
+    segnalibro con la tua voce
+[ ] Commenti ed elimini un segnalibro; riavvii il gioco e gli altri ci sono
+[ ] Dopo un riavvio della prova le note funzionano ancora
+[ ] Salvi un profilo, riavvii il gioco e lo ritrovi
+[ ] In ogni modalità voce si sente solo quello che l'editor dice
+[ ] Registri una frase ("Mie Frasi") e la senti in modalità Ibrida
+[ ] Importi qualche audio in un Voice Pack: in 100% Custom non ci sono pause
+    tra una parola e l'altra
+[ ] Trascini un token del pack in un'altra categoria e, cambiando pack e
+    tornando indietro, lo ritrovi lì
+[ ] "Livella tutto il pack" (in Voice Packs) uniforma i volumi; "Originali"
+    rimette gli audio di prima
+[ ] Esporti e reimporti un Voice Pack .zip
+[ ] "Primo Piano" tiene lo Studio sopra il gioco in Borderless
+
+
+SE QUALCOSA NON VA
+------------------
+Apri una segnalazione su
+https://github.com/Cruz75/acr-pacenote-studio/issues e scrivi:
+- cosa stavi facendo, quale prova speciale e quale modalità voce;
+- uno screenshot;
+- il file acr\Binaries\Win64\ue4ss\UE4SS.log, copiato PRIMA di riavviare
+  il gioco, perché a ogni avvio viene riscritto.
+
+
+DISINSTALLAZIONE
+----------------
+Prima chiudi il gioco. Con l'installer: Impostazioni di Windows > App > "ACR
+Pacenote Studio" > Disinstalla. UE4SS viene tolto solo se l'aveva aggiunto
+l'installer e nessun'altra mod lo usa. Con lo .zip: elimina la cartella
+PacenoteStudio da Mods.
+Profili, registrazioni e Voice Pack restano in
+%LOCALAPPDATA%\PacenoteStudio : elimina anche quella per togliere tutto.
