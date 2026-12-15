@@ -1,4 +1,4 @@
--- ACRPacenoteStudio v0.5.0-beta: Compact In-Game Bar (F11) + Unobtrusive Active Status Badge
+-- ACRPacenoteStudio v0.52.0-beta: Compact In-Game Bar (F11) + Unobtrusive Active Status Badge
 -- The passive HUD badge uses HitTestInvisible (ESlateVisibility = 3) so it NEVER blocks mouse clicks or game buttons.
 
 local UEHelpers = require("UEHelpers")
@@ -213,7 +213,7 @@ local function build_badge(pos_key)
         badge_dot_tb:SetVisibility(3)
         add_child(row, badge_dot_tb, { pad = { 0, 0, 5, 0 } })
 
-        badge_txt_tb = make_text(tree, "PS 0.5 [F11]", 10, "CBD5E1", "SemiBold")
+        badge_txt_tb = make_text(tree, "PS 0.52 [F11]", 10, "CBD5E1", "SemiBold")
         badge_txt_tb:SetVisibility(3)
         add_child(row, badge_txt_tb)
 
@@ -249,7 +249,7 @@ local function tick_badge(wa)
     if CORE and CORE.table_name then
         name = first_letters(CORE.active_profile or "Stock", 32) .. (CORE.modified and " *" or "")
     end
-    local txt = "PS 0.5 · " .. (name or "F11")
+    local txt = "PS 0.52 · " .. (name or "F11")
     local flash = CORE and CORE.flash
     local news = nil
     if rec then

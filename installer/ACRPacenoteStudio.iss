@@ -83,8 +83,8 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 [Messages]
 en.SelectDirLabel3=Assetto Corsa Rally was not found. Press Browse and choose the game folder (the one that contains the "acr" folder), usually ...\steamapps\common\Assetto Corsa Rally.
 it.SelectDirLabel3=Non ho trovato Assetto Corsa Rally. Premi Sfoglia e scegli la cartella del gioco (quella che contiene la cartella "acr"), di solito ...\steamapps\common\Assetto Corsa Rally.
-en.FinishedLabelNoIcons=ACR Pacenote Studio is installed. Start the game as usual: inside a special stage "PS 0.5" appears in a corner, and F11 opens the bar.%n%nIf you are updating, you will find your profiles, audio, Voice Packs and settings as you left them.
-it.FinishedLabelNoIcons=ACR Pacenote Studio è installato. Avvia il gioco come sempre: in una prova speciale compare "PS 0.5" in un angolo e F11 apre la barra.%n%nSe stai aggiornando, ritrovi profili, audio, Voice Pack e impostazioni come li avevi lasciati.
+en.FinishedLabelNoIcons=ACR Pacenote Studio is installed. Start the game as usual: inside a special stage "PS 0.52" appears in a corner, and F11 opens the bar.%n%nIf you are updating, you will find your profiles, audio, Voice Packs and settings as you left them.
+it.FinishedLabelNoIcons=ACR Pacenote Studio è installato. Avvia il gioco come sempre: in una prova speciale compare "PS 0.52" in un angolo e F11 apre la barra.%n%nSe stai aggiornando, ritrovi profili, audio, Voice Pack e impostazioni come li avevi lasciati.
 
 [CustomMessages]
 en.NotGame=Assetto Corsa Rally is not in this folder (acr\Binaries\Win64\acr.exe is missing).%nChoose the game folder, usually ...\steamapps\common\Assetto Corsa Rally.

@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.5 — Interactive 2D Top-Down Track Map (HTML5 Canvas @ 60 FPS)
+// ACR Pacenote Studio v0.52 — Interactive 2D Top-Down Track Map (HTML5 Canvas @ 60 FPS)
 // Features: zoom/pan, severity-colored corners, visual callout trigger zones, overlap detection,
 // click-to-fly Recce Camera, drag-and-drop notes along road spline, drag corner length handle, bookmarks.
 
@@ -40,6 +40,8 @@ window.TrackMap = class TrackMap {
     this._bindEvents();
     this._resize();
     window.addEventListener("resize", () => this._resize());
+    // The map also changes size alone: layouts, closed columns, warning banner
+    if (window.ResizeObserver) new ResizeObserver(() => this._resize()).observe(canvas);
     requestAnimationFrame(() => this._loop());
   }
 

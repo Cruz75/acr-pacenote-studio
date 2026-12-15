@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.5 — "⚡ Note automatiche" panel: style, rules, live preview on the map, voice of the pack.
+// ACR Pacenote Studio v0.52 — "⚡ Note automatiche" panel: style, rules, live preview on the map, voice of the pack.
 // The notes are made by autonotes.js. Nothing changes in the stage until "Crea note" is pressed.
 
 window.initAutoNotesUI = function initAutoNotesUI(ctx) {
@@ -6,6 +6,8 @@ window.initAutoNotesUI = function initAutoNotesUI(ctx) {
   const A = window.AUTO_NOTES, T = window.PACENOTE_TOKENS;
   const tr = window.I18N.t, th = window.I18N.h;
   const LS_LAST = "acr_v04_auto_last", LS_MINE = "acr_v04_auto_styles";
+  // 2 = 0.52, links and straights became rules: what was saved before keeps its style, with the style's new settings
+  const LAST_VERSION = 2;
   const GEO_TRIES = 3, GEO_WAIT_MS = 2500;
 
   const roads = new Map();   // table name -> { road, dense }
@@ -35,7 +37,7 @@ window.initAutoNotesUI = function initAutoNotesUI(ctx) {
       const m = JSON.parse(localStorage.getItem(LS_MINE) || "[]");
       if (Array.isArray(m)) mine = m.filter((s) => s && typeof s.name === "string").map((s) => ({ id: "mine:" + s.name, name: s.name, opts: cleanOpts(s.opts) }));
       const l = JSON.parse(localStorage.getItem(LS_LAST) || "null");
-      if (l) { styleId = String(l.styleId || "balanced"); opts = cleanOpts(l.opts); }
+      if (l) { styleId = String(l.styleId || "balanced"); opts = cleanOpts(l.v === LAST_VERSION ? l.opts : (styleOf(styleId) || A.STYLES[0]).opts); }
     } catch {}
     if (!styleOf(styleId)) styleId = "balanced";
   }
@@ -43,7 +45,7 @@ window.initAutoNotesUI = function initAutoNotesUI(ctx) {
   function save() {
     try {
       localStorage.setItem(LS_MINE, JSON.stringify(mine.map((s) => ({ name: s.name, opts: s.opts }))));
-      localStorage.setItem(LS_LAST, JSON.stringify({ styleId, opts }));
+      localStorage.setItem(LS_LAST, JSON.stringify({ styleId, opts, v: LAST_VERSION }));
     } catch {}
   }
 
@@ -114,7 +116,7 @@ window.initAutoNotesUI = function initAutoNotesUI(ctx) {
     $a("rules").innerHTML =
       pick("grade", tr("auto.grade"), tr("auto.gradeTitle"), [["shape", tr("auto.shape")], ["speed", tr("auto.speed")], ["classes", tr("auto.classes")]])
       + pick("maxWords", tr("auto.maxWords"), tr("auto.maxWordsTitle"), [2, 3, 4, 5, 6, 8, 10].map((n) => [n, n]))
-      + pick("distFrom", tr("cat.dist"), tr("auto.distTitle"), [[0, tr("auto.distNever")], ...[40, 100, 150, 200].map((m) => [m, tr("auto.distFrom", { m })])])
+      + pick("distFrom", tr("cat.dist"), tr("auto.distTitle", { m: A.CFG.linkMaxM }), [[0, tr("auto.distNever")], [A.CFG.linkMaxM, tr("auto.distAlways", { m: A.CFG.linkMaxM })], ...[100, 150, 200].map((m) => [m, tr("auto.distFrom", { m })])])
       + pick("split", tr("auto.split"), tr("auto.splitTitle"), [["false", tr("auto.splitNo")], ["true", tr("auto.splitYes")]])
       + `<div class="auto-sub">${th("auto.fromRoad")}</div>` + A.RULES.map((r) => segRow("rules", r.id, r.label, tr("auto.ifCountsTitle", { when: r.auto }))).join("")
       + `<div class="auto-sub">${th("auto.fromGame")} <button class="btn btn-xs btn-ghost" data-a="noHaz" title="${th("auto.noHazTitle")}">${th("auto.noHaz")}</button></div>`

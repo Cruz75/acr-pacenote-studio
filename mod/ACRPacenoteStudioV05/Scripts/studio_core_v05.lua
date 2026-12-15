@@ -1,4 +1,4 @@
--- ACRPacenoteStudio v0.5.0-beta: Core Engine + 3-Mode Voice Scheduler + Gapless Native Audio/HTTP Bridge
+-- ACRPacenoteStudio v0.52.0-beta: Core Engine + 3-Mode Voice Scheduler + Gapless Native Audio/HTTP Bridge
 -- Completely isolated from v1, v2, and v3.
 -- Uses %LOCALAPPDATA%\PacenoteStudio\ and port 47841.
 
@@ -28,8 +28,8 @@ if SRV_START then
 end
 
 local C = {}
-C.VERSION      = "0.5.0-beta"
-C.TAG          = "[ACRPacenoteStudio v0.5] "
+C.VERSION      = "0.52.0-beta"
+C.TAG          = "[ACRPacenoteStudio v0.52] "
 C.STUDIO_DIR   = STUDIO_DIR
 C.IPC_DIR      = IPC_DIR
 
@@ -946,6 +946,9 @@ function C.find_stage_components()
         C.notes = {}
         C.bookmarks = {}
         C.active_profile = "Stock"
+        -- Nothing of the last stage's profile carries over: game voice, calls at the normal time
+        C.voice_mode = "native"
+        set_timing("normal")
         C.dirty = false
         C.saved_sig = nil
         C.start_m = nil
@@ -1019,6 +1022,9 @@ function C.find_stage_components()
         C.notes = deep_copy_notes(C.stock_backup[tname])
         C.saved_sig = notes_sig(C.notes)
         C.active_profile = "Stock"
+        -- A stage with no profile of its own plays as the game does, whatever the last stage used
+        C.voice_mode = "native"
+        set_timing("normal")
         C.dirty = false
         C.custom_active = false
         C.apply_voice_mode_to_audio_comp()
@@ -1899,11 +1905,11 @@ function C.tick_bridge(dt)
     write_file_safe(IPC_DIR .. "live.json", JSON.encode(live, false))
 end
 
--- Open v0.5 Multimonitor Studio window silently via studio_v05.dll (ZERO black windows!)
+-- Open v0.52 Multimonitor Studio window silently via studio_v05.dll (ZERO black windows!)
 function C.launch_multimonitor()
     if SRV_OPEN then
         pcall(SRV_OPEN)
-        C.say("mod.studio.opened", "Studio v0.5 open! (http://127.0.0.1:47841)")
+        C.say("mod.studio.opened", "Studio v0.52 open! (http://127.0.0.1:47841)")
     else
         C.say("mod.studio.noDll", "studio_v05.dll not loaded — check Scripts/studio_v05.dll")
     end

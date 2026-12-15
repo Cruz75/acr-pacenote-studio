@@ -1,4 +1,4 @@
-ACR PACENOTE STUDIO v0.5.0-beta - VERSIONE DI PROVA
+ACR PACENOTE STUDIO v0.52.0-beta - VERSIONE DI PROVA
 ===================================================
 
 Editor per le note del navigatore di Assetto Corsa Rally: modifichi le note
@@ -79,7 +79,7 @@ solo a chi vuoi far entrare. Per cambiarlo elimina
 
 PRIMO UTILIZZO
 --------------
-1. Entra in una prova speciale. In un angolo compare "PS 0.5" con il nome del
+1. Entra in una prova speciale. In un angolo compare "PS 0.52" con il nome del
    profilo attivo ("Stock" = note originali).
 2. Premi F11 e poi "OPEN EDITOR".
 3. Crea un tuo profilo con "+ Profilo": le note originali restano in "Stock".
@@ -141,7 +141,7 @@ COSA PROVARE
 ------------
 [ ] Se avevi una versione precedente: profili, audio, Voice Pack, segnalibri e
     lingua dell'editor ci sono, e in Windows > App c'è un solo Pacenote Studio
-[ ] L'icona "PS 0.5" mostra il nome del tuo profilo in ogni modalità voce
+[ ] L'icona "PS 0.52" mostra il nome del tuo profilo in ogni modalità voce
 [ ] Con la barra F11 aperta i pulsanti dei menu del gioco si cliccano, e anche
     dopo averla chiusa
 [ ] Segnalibro e nota vocale da un pulsante del volante, mentre guidi

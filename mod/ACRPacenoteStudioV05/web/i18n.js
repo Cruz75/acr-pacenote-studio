@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.5 — languages of the editor.
+// ACR Pacenote Studio v0.52 — languages of the editor.
 // English (lang/en.json) is the base: whatever another language lacks stays in English.
 // A language is a JSON file: shipped ones in web/lang/, the user's own in %LOCALAPPDATA%\PacenoteStudio\lang\.
 // Loaded before every other script, so their labels are already translated.

@@ -1,4 +1,4 @@
-ACR PACENOTE STUDIO v0.5.0-beta - TEST VERSION
+ACR PACENOTE STUDIO v0.52.0-beta - TEST VERSION
 ===============================================
 
 An editor for the co-driver notes of Assetto Corsa Rally: change the notes of
@@ -73,7 +73,7 @@ only to people you want to let in. To change it delete
 
 FIRST USE
 ---------
-1. Enter a special stage. "PS 0.5" appears in a corner with the name of the active
+1. Enter a special stage. "PS 0.52" appears in a corner with the name of the active
    profile ("Stock" = original notes).
 2. Press F11, then "OPEN EDITOR".
 3. Create your own profile with "+ Profile": the original notes stay in "Stock".
@@ -162,7 +162,7 @@ WHAT TO TEST
 ------------
 [ ] If you had an older version: profiles, audio, Voice Packs, bookmarks and the
     editor language are there, and Windows > Apps shows only one Pacenote Studio
-[ ] The "PS 0.5" icon shows the name of your profile in every voice mode
+[ ] The "PS 0.52" icon shows the name of your profile in every voice mode
 [ ] With the F11 bar open the buttons of the game menus can be clicked, and also
     after closing it
 [ ] Bookmark and voice note from a button of the wheel, while driving

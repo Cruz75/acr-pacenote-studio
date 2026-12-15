@@ -1,5 +1,5 @@
 /*
- * studio_v05.dll — All-in-One Native Engine for ACR Pacenote Studio v0.5.0-beta (UE4SS mod)
+ * studio_v05.dll — All-in-One Native Engine for ACR Pacenote Studio v0.52.0-beta (UE4SS mod)
  * Zero external dependencies (WinSock2 + WinMM + Shell32 + User32 + static /MT CRT):
  *   1. Embedded HTTP + SSE server on 0.0.0.0:47841 (web/, IPC, Profiles, Custom Audio, Universal Voice Packs & Prefs)
  *      Every request passes check_request(): only the editor is served, and other devices need the access code
@@ -45,7 +45,7 @@
 #pragma comment(lib, "dinput8.lib")
 #pragma comment(lib, "dxguid.lib")
 
-#define STUDIO_VERSION  "0.5.0-beta"
+#define STUDIO_VERSION  "0.52.0-beta"
 #define STUDIO_PORT     47841
 #define MAX_PATH_BUF    1024
 #define MAX_AUDIO_QUEUE 128

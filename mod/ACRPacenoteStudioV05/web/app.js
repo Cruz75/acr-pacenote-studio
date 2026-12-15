@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.5.0-beta — Main Studio Controller
+// ACR Pacenote Studio v0.52.0-beta — Main Studio Controller
 // Features: Universal Voice Packs (126 stock + unlimited custom tokens, bulk multi-format/folder import, .zip share),
 // Gapless 0ms audio playback, Always-on-Top + Opacity window controls, In-Game HUD badge corner, Clear Stage & full v2/v3 map/recce suite.
 
@@ -1064,6 +1064,7 @@
     const info = $("modeInfo");
     info.className = "mode-info mode-" + state.voiceMode;
     info.innerHTML = `<b>${escapeHtml(m.name)}</b> · ${escapeHtml(m.info)}`;
+    renderVoiceSummary();
     const mine = canUse("custom");
     const lock = (id, ok, title) => {
       $(id).disabled = !ok;
@@ -1077,6 +1078,11 @@
       renderNotesList();
       renderComposer();
     }
+  }
+
+  // What is heard now, on the button that opens the settings panel
+  function renderVoiceSummary() {
+    $("voiceSummary").textContent = curMode().name + (state.voicePack && canUse("pack") ? " · " + state.voicePack : "");
   }
 
   let speedDragging = false; // the slider is being moved: a stage update must not take it back
@@ -1922,7 +1928,8 @@
       b.style.setProperty("--tok-col", T.SEV_HEX[tk.sev] || "#64748B");
       const textLbl = tk.isPackCustom ? tk.label : T.getLabel(tk.id, state.invertedScale);
       b.innerHTML = `${tk.icon ? `<span>${tk.icon}</span>` : ""}<span>${escapeHtml(textLbl)}</span>`;
-      b.title = tr("pal.tokTitle");
+      b.classList.toggle("tok-long", textLbl.length > 18);
+      b.title = textLbl + " · " + tr("pal.tokTitle"); // long names are cut
       b.addEventListener("contextmenu", (e) => {
         e.preventDefault();
         previewPaletteToken(tk);
@@ -2424,7 +2431,7 @@
     const entries = [];
     const manifestObj = normalizeManifest(state.vpModalManifest, pack);
     manifestObj.exportedAt = new Date().toISOString();
-    manifestObj.studioVersion = "0.5.0-beta";
+    manifestObj.studioVersion = "0.52.0-beta";
     entries.push({
       name: "pack.json",
       data: new TextEncoder().encode(JSON.stringify(manifestObj, null, 2)),
@@ -2575,6 +2582,7 @@
   $("voicePackSelect").addEventListener("change", async (e) => {
     state.voicePack = e.target.value;
     state.missingPackDismissed = "";
+    renderVoiceSummary();
     pushVoiceSettings();
     await loadActivePackDetails();
   });
@@ -3259,7 +3267,7 @@
 
   $("btnExport").addEventListener("click", () => {
     const payload = {
-      version: "0.5.0-beta",
+      version: "0.52.0-beta",
       table: state.tableName,
       profile: state.activeProfile,
       voice_mode: state.voiceMode,

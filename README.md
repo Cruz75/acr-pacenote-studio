@@ -2,7 +2,7 @@
 
 A co-driver pacenote editor for **Assetto Corsa Rally**: change the notes of the special stages on a 2D map and use the game voice, your own, or a Voice Pack.
 
-**Version 0.5.0-beta**, a test version: something may not work, or may crash the game. *[Italiano più sotto.](#italiano)*
+**Version 0.52.0-beta**, a test version: something may not work, or may crash the game. *[Italiano più sotto.](#italiano)*
 
 > **Unofficial project.** Not affiliated with or endorsed by Supernova Games Studios, Kunos Simulazioni, 505 Games or Valve. It changes the game while it runs, and the [game's licence terms](https://store.steampowered.com/eula/3917090_eula_0) do not allow that without 505 Games' written consent. Use it at your own risk.
 
@@ -13,7 +13,8 @@ A co-driver pacenote editor for **Assetto Corsa Rally**: change the notes of the
 - Edit, move, add and delete the co-driver's notes on a 2D map of the stage.
 - Three voice modes: game voice, hybrid (game voice plus your audio), 100% custom.
 - Voice Packs: record, import, level and share your own audio.
-- Auto Notes: a first set of notes from the shape of the road, to refine by hand.
+- Auto Notes: a first set of notes from the shape of the road, with links and distances between corners as in real rallies, to refine by hand.
+- Six editor layouts to switch on the fly, including an overlay on top of the game, and a left/right mirror.
 - Early / Late, Follow mode, bookmarks with voice comments while you drive.
 - Shortcuts on your wheel, button box, shifter or gamepad.
 - English and Italian; you can add your own language.
@@ -68,7 +69,7 @@ Free of charge. Copyright (c) 2026 Cruz75, [PolyForm Noncommercial 1.0.0](LICENS
 
 ## Italiano
 
-Editor delle note del navigatore di **Assetto Corsa Rally**: modifichi le note delle prove speciali su una mappa 2D e usi la voce del gioco, la tua o un Voice Pack. È una **beta di prova**.
+Editor delle note del navigatore di **Assetto Corsa Rally**: modifichi le note delle prove speciali su una mappa 2D e usi la voce del gioco, la tua o un Voice Pack. È una **beta di prova** (versione 0.52.0-beta), con sei layout dell'editor e note automatiche con legature e distanze come nei rally veri.
 
 **Progetto non ufficiale**, non affiliato né approvato da Supernova Games Studios, Kunos Simulazioni, 505 Games o Valve. Modifica il gioco mentre è in esecuzione e le [condizioni d'uso del gioco](https://store.steampowered.com/eula/3917090_eula_0) non lo consentono senza il permesso scritto di 505 Games: lo usi a tuo rischio.
 

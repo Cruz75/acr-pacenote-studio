@@ -1,4 +1,4 @@
-# ACR Pacenote Studio v0.5 - crea i due file da distribuire in dist\:
+# ACR Pacenote Studio v0.52 - crea i due file da distribuire in dist\:
 #   ACRPacenoteStudio-Setup.exe           installer e aggiornamento (mod + UE4SS se manca)
 #   ACRPacenoteStudio_v<versione>.zip     solo mod, per chi ha gia' UE4SS (tools\build_dist.ps1)
 #   SHA256SUMS.txt                        impronte dei due file

@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.5 — Zero-Dependency Standard PKZIP Writer & Reader
+// ACR Pacenote Studio v0.52 — Zero-Dependency Standard PKZIP Writer & Reader
 // Compatible with Windows Explorer, 7-Zip, WinRAR, macOS Archive Utility.
 // Writer uses Store (method 0, ideal for WAV audio) with UTF-8 flag & IEEE CRC-32.
 // Reader supports both Store (method 0) and Deflate (method 8, via native DecompressionStream).

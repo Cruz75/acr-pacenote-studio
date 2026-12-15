@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACR Pacenote Studio v0.5 beta — Universal Voice Pack & Multimonitor Suite</title>
+  <title>ACR Pacenote Studio v0.52 beta — Universal Voice Pack & Multimonitor Suite</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="layouts.css" />
+  <script src="layout.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -16,7 +18,7 @@
         <img src="icon.png" alt="" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">Pacenote Studio</span>
-          <span class="brand-sub">ACR · 0.5 beta</span>
+          <span class="brand-sub">ACR · 0.52 beta</span>
         </div>
         <span id="connBadge" class="badge badge-off" title="Waiting for the game" data-i18n-title="top.waiting">OFFLINE</span>
       </div>
@@ -24,8 +26,9 @@
       <div class="stage-meta">
         <span id="stageName" class="stage-name" data-i18n="top.noStage">No active stage</span>
         <select id="profileSelect" class="select-input" title="Pacenote profile for this stage" data-i18n-title="top.profileTitle"></select>
-        <button id="btnNewProfile" class="btn btn-sm" data-i18n="top.newProfile">+ Profile</button>
+        <button id="btnNewProfile" class="btn btn-sm" data-i18n="top.newProfile" data-i18n-title="top.newProfileTitle">+ Profile</button>
         <button id="btnDelProfile" class="btn btn-sm btn-ghost" title="Delete current profile" data-i18n-title="top.delProfile">🗑</button>
+        <button id="btnProfileMenu" class="btn btn-sm ly-only" popovertarget="profileMenu" title="Profile: new, import, export, delete" data-i18n-title="profile.menuTitle"></button>
       </div>
 
       <div class="top-actions">
@@ -57,7 +60,10 @@
         <button class="btn btn-sm btn-ghost" data-open-ai title="AI voice generator settings (provider, voice, URL, API key)" data-i18n-title="top.aiTitle">🤖 AI</button>
         <button id="btnButtons" class="btn btn-sm btn-ghost" title="Shortcuts on a wheel, button box, shifter or gamepad" data-i18n-title="btns.open">🎮</button>
         <button id="btnTablet" class="btn btn-sm btn-ghost" title="Address to open on a tablet or phone" data-i18n-title="top.tablet">📱</button>
-        <button id="btnApply" class="btn btn-sm btn-accent" data-i18n="top.apply">Apply Live</button>
+        <span class="ly-only vol-box" title="Volume of your audio (Voice Packs and My Phrases)" data-i18n-title="voice.volTitle"><span data-slot="vol"></span><span data-slot="stop"></span></span>
+        <button id="btnSettings" class="btn btn-sm ly-only" popovertarget="settingsPanel" title="Voice, audio, files, window and devices" data-i18n-title="set.title"><span id="voiceSummary"></span><span aria-hidden="true">▾</span></button>
+        <span class="ly-only" data-slot="layout"></span>
+        <button id="btnApply" class="btn btn-sm btn-accent" data-i18n="top.apply" title="Send the notes to the game now (Ctrl+Enter)" data-i18n-title="top.applyTitle">Apply Live</button>
         <button id="btnSave" class="btn btn-sm btn-success" data-i18n="top.save">Save Profile</button>
       </div>
     </header>
@@ -81,7 +87,7 @@
       <div class="voicebar-right">
         <span class="vlabel" data-i18n="voice.output">AUDIO OUTPUT:</span>
         <select id="audioDevSelect" class="select-xs" title="Playback device for custom voices" data-i18n-title="voice.outputTitle"></select>
-        <span class="vlabel">VOL:</span>
+        <span class="vlabel vol-label">VOL:</span>
         <input id="customVol" type="range" min="0" max="200" step="5" value="100" style="width:74px" />
         <span id="customVolVal" class="sim-val" style="min-width:38px">100%</span>
         <button id="btnStopAudio" class="btn btn-xs btn-ghost" title="Stop custom audio playback" data-i18n-title="voice.stopTitle">⏹ Stop</button>
@@ -90,6 +96,11 @@
 
     <!-- What can be heard in the chosen voice mode -->
     <div id="modeInfo" class="mode-info"></div>
+    <!-- Choice of the layout: here in the classic one, in the top bar in the others -->
+    <div class="layout-box">
+      <button id="btnLayout" class="btn btn-sm" title="Layout of the window" data-i18n-title="layout.title"><span aria-hidden="true">▦</span> <span class="layout-word" data-i18n="layout.button">Layout</span></button>
+      <div id="layoutMenu" class="lang-menu hidden"></div>
+    </div>
 
     <!-- MISSING VOICE PACK WARNING BANNER -->
     <div id="missingPackBanner" class="missing-pack-banner hidden">
@@ -109,8 +120,8 @@
         <!-- Map Top-Left Floating Callout Controls -->
         <div class="map-overlay map-top-left">
           <div class="pill-group">
-            <button id="btnFit" class="btn btn-xs" data-i18n="map.fit">Fit Stage</button>
-            <button id="btnFollow" class="btn btn-xs" data-i18n="map.follow">Follow Live</button>
+            <button id="btnFit" class="btn btn-xs" data-i18n="map.fit" data-i18n-title="map.fitTitle">Fit Stage</button>
+            <button id="btnFollow" class="btn btn-xs" data-i18n="map.follow" data-i18n-title="map.followTitle">Follow Live</button>
             <button id="btnXray" class="btn btn-xs" title="Show the call zones of every note" data-i18n-title="map.xrayTitle" data-i18n="map.xray">Call X-Ray</button>
             <button id="btnBookmarks" class="btn btn-xs btn-bm" title="Bookmarks of this stage: comments, voice notes, delete" data-i18n-title="bm.btnTitle">★ Bookmarks (0)</button>
           </div>
@@ -125,6 +136,13 @@
             </div>
             <span id="timingShift" class="timing-shift" title="Shift applied in game" data-i18n-title="map.shiftTitle"></span>
           </div>
+        </div>
+
+        <!-- Rail of the new layouts: layout.js moves the view commands here -->
+        <div class="map-overlay map-rail ly-only">
+          <span data-slot="rail"></span>
+          <hr class="rail-sep" />
+          <button id="btnTiming" class="btn btn-xs" popovertarget="timingPanel" title="Call timing: earlier, normal or later" data-i18n-title="map.timingTitle" data-i18n="map.timingShort">Timing</button>
         </div>
 
         <!-- Bookmarks of the stage -->
@@ -162,11 +180,14 @@
         <!-- Map Bottom Floating Recce Flight Dock -->
         <div class="map-overlay map-bottom-dock">
           <div class="dock-row">
+            <div class="dock-grp dock-nav">
             <button id="btnStepM50" class="btn btn-xs">-50m</button>
             <button id="btnStepM10" class="btn btn-xs">-10m</button>
             <button id="btnStepP10" class="btn btn-xs">+10m</button>
             <button id="btnStepP50" class="btn btn-xs">+50m</button>
+            </div>
             <span class="dock-sep"></span>
+            <div class="dock-grp dock-fly">
             <button id="btnAutoFly" class="btn btn-xs btn-cyan" data-i18n="dock.fly">▶ Continuous Flight</button>
             <select id="flySpeed" class="select-xs" title="Recce flight speed presets" data-i18n-title="dock.flyTitle">
               <option value="30">30</option>
@@ -180,24 +201,36 @@
               <span class="fly-unit">km/h</span>
               <button id="btnFlyFaster" class="btn btn-xs" title="Faster (+5 km/h · Shift: +1)" data-i18n-title="dock.faster">+</button>
             </div>
+            </div>
             <span class="dock-sep"></span>
+            <div class="dock-grp dock-cam">
             <div class="seg-group">
               <button class="seg-btn active" data-cam="hood" data-i18n="cam.hood">Hood</button>
               <button class="seg-btn" data-cam="roof" data-i18n="cam.roof">Roof</button>
               <button class="seg-btn" data-cam="drone" data-i18n="cam.drone">3D Drone</button>
             </div>
             <button id="btnExitRecce" class="btn btn-xs btn-warn" data-i18n="dock.exit">Back to Car</button>
+            </div>
             <span class="dock-sep"></span>
-            <button id="btnAddHere" class="btn btn-xs btn-teal" data-i18n="dock.addHere">+ Note Here</button>
+            <div class="dock-grp dock-add">
+            <button id="btnAddHere" class="btn btn-xs btn-teal" data-i18n="dock.addHere" title="New note where the camera is (N)" data-i18n-title="dock.addHereTitle">+ Note Here</button>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- RIGHT: VISUAL STUDIO EDITOR -->
       <aside class="studio-pane">
+        <!-- Only in the layouts with one panel at a time (Guide when narrow, Tablet) -->
+        <div class="pane-tabs" role="tablist">
+          <button class="pane-tab" role="tab" data-pane-tab="notes" data-i18n="layout.tabNotes">Notes</button>
+          <button class="pane-tab" role="tab" data-pane-tab="map" data-i18n="layout.tabMap">Map</button>
+          <button class="pane-tab" role="tab" data-pane-tab="blocks" data-i18n="layout.tabBlocks">Edit</button>
+        </div>
         <!-- Notes List -->
         <div class="panel notes-panel">
           <div class="panel-head">
+            <button id="btnNotesColumn" class="btn btn-xs btn-ghost ly-only">«</button>
             <span class="panel-title"><span data-i18n="notes.title">STAGE NOTES</span> (<span id="notesCount">0</span>)</span>
             <div class="panel-head-right">
               <span id="muteBadge" class="warn-chip mute-chip hidden"></span>
@@ -207,6 +240,7 @@
               <button id="btnAutoNotes" class="btn btn-xs btn-accent" title="Make the notes of this stage from the shape of the road: pick the style and what to say" data-i18n-title="notes.autoTitle" data-i18n="notes.auto">⚡ Auto Notes</button>
               <button id="btnClearAllNotes" class="btn btn-xs btn-danger" title="Remove every note of the stage to write it from scratch (Undo and Stock bring them back)" data-i18n-title="notes.clearTitle" data-i18n="notes.clear">🗑 Clear Stage</button>
               <button id="btnRestoreAll" class="btn btn-xs btn-ghost" title="Restore all original notes" data-i18n-title="notes.stockTitle">Stock</button>
+              <button id="btnNotesMore" class="btn btn-xs ly-only" popovertarget="notesMenu" title="More: original notes, clear the stage" data-i18n-title="notes.moreTitle"></button>
             </div>
           </div>
           <div id="notesList" class="notes-list"></div>
@@ -220,6 +254,7 @@
               <button id="btnRecNote" class="btn btn-xs btn-purple" title="Record your voice for the whole note (used in 100% Custom or Hybrid)" data-i18n-title="comp.recTitle" data-i18n="comp.rec">🎙 Record Note</button>
               <button id="btnPlayOne" class="btn btn-xs btn-success" data-i18n="comp.play">🔊 Listen</button>
               <button id="btnPlaySeq" class="btn btn-xs btn-cyan" title="Listen to the previous, current and next note" data-i18n-title="comp.seqTitle" data-i18n="comp.seq">🔊 Section (3)</button>
+              <button id="btnStrip" class="btn btn-xs btn-ghost">▾</button>
             </div>
           </div>
 
@@ -333,6 +368,60 @@
       <span id="statusText" data-i18n="status.ready">Ready — Open a stage in Assetto Corsa Rally to begin (F11 in game).</span>
       <span id="shortcutHint" class="muted" data-i18n="status.shortcuts">Click map = Camera · Drag pin = Move · Right click = New note · Alt+F6 = Bookmark · Ctrl+F6 = Voice bookmark</span>
     </footer>
+  </div>
+
+  <!-- SETTINGS PANEL of the new layouts: layout.js moves the controls into the slots -->
+  <div id="settingsPanel" class="settings-panel ly-pop" popover>
+    <section class="set-sec">
+      <h3 data-i18n="set.voice">Voice</h3>
+      <div data-slot="voice"></div>
+      <div data-slot="mode"></div>
+      <div class="set-buttons"><span data-slot="packs"></span><span data-slot="ai"></span></div>
+    </section>
+    <section class="set-sec">
+      <h3 data-i18n="set.audio">Audio</h3>
+      <div data-slot="audio"></div>
+    </section>
+    <section class="set-sec">
+      <h3 data-i18n="set.window">Window</h3>
+      <div class="set-row"><span data-i18n="set.topmost">Over the game</span><span data-slot="topmost"></span></div>
+      <div class="set-row"><span data-i18n="set.opacity">Window opacity</span><span data-slot="opacity"></span></div>
+      <div class="set-row"><span data-i18n="set.hud">Icon in game</span><span data-slot="hud"></span></div>
+      <div class="set-row"><span data-i18n="set.scale">Corner scale</span><span data-slot="scale"></span></div>
+      <div class="set-row"><span data-i18n="set.lang">Language</span><span data-slot="lang"></span></div>
+    </section>
+    <section class="set-sec">
+      <h3 data-i18n="set.devices">Devices</h3>
+      <div class="set-row"><span data-i18n="set.buttons">Wheel and gamepad buttons</span><span data-slot="buttons"></span></div>
+      <div class="set-row"><span data-i18n="set.tablet">Open on a tablet or phone</span><span data-slot="tablet"></span></div>
+    </section>
+    <section class="set-sec">
+      <h3 data-i18n="set.keys">Keyboard shortcuts</h3>
+      <p class="set-keys" data-i18n-html="set.keysList"><b>Ctrl+S</b> Save · <b>Ctrl+Enter</b> Apply Live · <b>Space</b> Listen · <b>N</b> Note here · <b>Del</b> Delete note · <b>↑ ↓</b> Previous / next note · <b>Ctrl+Z / Ctrl+Y</b> Undo / Redo</p>
+    </section>
+  </div>
+
+  <!-- CALL TIMING of the new layouts, from the rail of the map -->
+  <div id="timingPanel" class="ly-pop timing-panel" popover>
+    <h3 data-i18n="map.timingHead">Call timing</h3>
+    <span data-slot="timing"></span>
+  </div>
+
+  <!-- MENU OF THE NOTES LIST of the new layouts: what is used rarely, and what deletes, apart -->
+  <div id="notesMenu" class="ly-pop ly-menu" popover>
+    <span data-slot="auto"></span>
+    <span data-slot="stock"></span>
+    <hr class="menu-sep" />
+    <span data-slot="clear"></span>
+  </div>
+
+  <!-- PROFILE MENU of the new layouts -->
+  <div id="profileMenu" class="ly-pop ly-menu" popover>
+    <span data-slot="newprofile"></span>
+    <span data-slot="import"></span>
+    <span data-slot="export"></span>
+    <hr class="menu-sep" />
+    <span data-slot="delprofile"></span>
   </div>
 
   <!-- UNIVERSAL VOICE PACKS STUDIO MODAL -->
