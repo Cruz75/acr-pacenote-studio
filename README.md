@@ -6,7 +6,7 @@ A co-driver pacenote editor for **Assetto Corsa Rally**: change the notes of the
 
 **Website:** https://cruz75.github.io/acr-pacenote-studio/
 
-> **Unofficial project.** Not affiliated with or endorsed by Supernova Games Studios, Kunos Simulazioni, 505 Games or Valve. It changes the game while it runs, and the [game's licence terms](https://store.steampowered.com/eula/3917090_eula_0) do not allow that without 505 Games' written consent. Use it at your own risk.
+> **Unofficial project.** Not affiliated with or endorsed by Supernova Games Studios, Kunos Simulazioni, 505 Games or Valve. Use it at your own risk.
 
 ![The editor](docs/overview_clean.png)
 
