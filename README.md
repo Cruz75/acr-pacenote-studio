@@ -83,7 +83,7 @@ Free of charge. Copyright (c) 2026 Cruz75, [PolyForm Noncommercial 1.0.0](LICENS
 
 Editor delle note del navigatore di **Assetto Corsa Rally**: modifichi le note delle prove speciali su una mappa 2D e usi la voce del gioco, la tua o un Voice Pack. È una **beta di prova** (versione 0.53.0-beta), con sei layout dell'editor e note automatiche con legature e distanze come nei rally veri.
 
-**Progetto non ufficiale**, non affiliato né approvato da Supernova Games Studios, Kunos Simulazioni, 505 Games o Valve. Modifica il gioco mentre è in esecuzione e le [condizioni d'uso del gioco](https://store.steampowered.com/eula/3917090_eula_0) non lo consentono senza il permesso scritto di 505 Games: lo usi a tuo rischio.
+**Progetto non ufficiale**, non affiliato né approvato da Supernova Games Studios, Kunos Simulazioni, 505 Games o Valve. lo usi a tuo rischio.
 
 **Installazione:** chiudi il gioco, scarica `ACRPacenoteStudio-Setup.exe` da [Releases](../../releases), avvialo e premi Installa. Poi entra in una prova, premi **F11** e **OPEN EDITOR**. L'installer non è firmato: se Windows avvisa, procedi solo se l'hai scaricato da questa pagina. Il manuale in italiano è nella release; le altre istruzioni sono in `dist/LEGGIMI.txt`.
 
