@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work, or the game crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for testing the beta. English or Italian are both fine.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: You find it under About, bottom right of the editor.
+      placeholder: 0.53.0-beta
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you were doing, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Special stage
+      placeholder: Name of the stage, if it happened on one
+  - type: dropdown
+    id: voice
+    attributes:
+      label: Voice mode
+      options:
+        - Game voice
+        - Hybrid
+        - 100% custom
+        - Not relevant / I don't know
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshot and log
+      description: |
+        Drag here a screenshot and `acr\Binaries\Win64\ue4ss\UE4SS.log` from the game folder. Copy the log **before** restarting the game.
+        This page is public: remove anything personal, and never post the address from the 📱 button (it contains your access code) or your API keys.

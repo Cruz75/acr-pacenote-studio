@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest a feature or an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do
+      description: Describe the situation while driving or editing. English or Italian are both fine.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How you imagine it
+      description: Optional. A sketch or a screenshot helps.
