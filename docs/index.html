@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACR Pacenote Studio</title>
+<meta name="description" content="A free pacenote editor for Assetto Corsa Rally: change the co-driver's notes on a map of the stage and use the game voice, your own, or a Voice Pack. Unofficial beta.">
+<meta property="og:title" content="ACR Pacenote Studio">
+<meta property="og:description" content="Write the notes you want to hear. A free, unofficial pacenote editor for Assetto Corsa Rally.">
+<meta property="og:image" content="img/layout_cabina.png">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">ACR Pacenote Studio</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/Cruz75/acr-pacenote-studio/wiki">Wiki</a>
+    <a href="https://github.com/Cruz75/acr-pacenote-studio">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="page">
+  <div class="wrap hero">
+    <div>
+      <h1>Write the notes you want to hear</h1>
+      <p class="lead">A pacenote editor for Assetto Corsa Rally. Change what the co-driver says, and where, on a map of the stage. Then drive it.</p>
+
+      <ol class="notes" aria-label="Pacenotes from a real stage, as written in a recce notebook">
+        <li><span class="m">7028</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30C16 18 14 12 5 8"/><path d="M8 26q8-6 16 0"/></svg><span class="t">Left 4 <i>over crest</i></span></li>
+        <li><span class="m">7083</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24q13-14 26 0"/><path d="M16 30v-4"/></svg><span class="t">80 <i>over small jump</i></span></li>
+        <li><span class="m">7163</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30C16 18 18 12 27 9"/></svg><span class="t">Right 3</span></li>
+        <li><span class="m">7232</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30C16 19 15 13 10 6"/></svg><span class="t"><i>and</i> Left 5</span></li>
+        <li><span class="m">7288</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V4"/><path d="M10 13h12M10 18h12"/></svg><span class="t">60 <i>brake</i></span></li>
+        <li><span class="m">7350</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V9H4"/></svg><span class="t">Left 90° <i>late</i></span></li>
+      </ol>
+
+      <div class="cta">
+        <a class="btn" href="https://github.com/Cruz75/acr-pacenote-studio/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download for Windows</a>
+        <small>Free. Version 0.53 beta.<br>Windows 10 or 11, the game on Steam.</small>
+      </div>
+      <p class="support">Free for everyone, always. If it helps your driving, <a href="https://ko-fi.com/cruz75">buy me a coffee on Ko-fi</a>: it unlocks nothing.</p>
+    </div>
+
+    <figure class="photo">
+      <img src="img/layout_guida.png" width="1600" height="900" alt="The editor in the Drive layout: the same notes, large, next to the map of the stage and the note being edited.">
+      <figcaption>The same notes in the editor, ready to change.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap" style="padding-bottom:40px">
+    <p class="notice"><b>Unofficial project</b>, not affiliated with or endorsed by Supernova Games Studios, Kunos Simulazioni, 505 Games or Valve. It is a test version and it changes the game while it runs, which the game's licence terms allow only with 505 Games' written consent. Use it at your own risk. <a href="https://github.com/Cruz75/acr-pacenote-studio#readme">Details</a></p>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What you can do</h2>
+    <p class="intro">The game's co-driver is good, but it may call too late for you, miss the rock you always hit, or use a word you would not choose. Here you fix that, stage by stage.</p>
+    <dl class="features">
+      <div><dt>Change any note</dt><dd>Edit, move, add or delete the co-driver's notes on a 2D map of the stage. Notes are pinned to the metre.</dd></div>
+      <div><dt>Call earlier, or later</dt><dd>Move one note, or all of them with Early and Late, until each call comes when you need it.</dd></div>
+      <div><dt>Auto Notes</dt><dd>A first set of notes from the shape of the road, linked as in real rallies: "into", "and", distances from 40 m. A draft to refine by hand.</dd></div>
+      <div><dt>Your own voice</dt><dd>Record your phrases, level the volume, build a complete Voice Pack and share it.</dd></div>
+      <div><dt>Profiles for every stage</dt><dd>Keep several versions of the notes of the same stage, for example one for dry and one for rain.</dd></div>
+      <div><dt>Buttons on your wheel</dt><dd>Bookmarks, voice comments while you drive, Early and Late, on your wheel, button box, shifter or gamepad.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="layouts">
+  <div class="wrap">
+    <h2>Six layouts, one editor</h2>
+    <p class="intro">Switch at any time from the layout button. Mirror left / right puts the panels on the other side, for a window half off the left edge of the screen.</p>
+    <div class="layouts">
+      <div class="picker" role="group" aria-label="Choose a layout to see it">
+        <button type="button" aria-pressed="true" data-img="cabina" data-alt="Cockpit layout: big map, with notes, editor and blocks in one column."><b>Cockpit</b>Big map; notes, editor and blocks in a column</button>
+        <button type="button" aria-pressed="false" data-img="guida" data-alt="Drive layout: big notes on one side, the work on the other."><b>Drive</b>Half the window off screen while you drive: big notes on one side</button>
+        <button type="button" aria-pressed="false" data-img="regia" data-alt="Control room layout: notes, map, editor and blocks side by side."><b>Control room</b>Big or second screen: everything side by side</button>
+        <button type="button" aria-pressed="false" data-img="tablet" data-alt="Tablet layout: big buttons for touch, one panel at a time."><b>Tablet</b>Touch: big buttons, one panel at a time</button>
+        <button type="button" aria-pressed="false" data-img="overlay" data-alt="Overlay layout: the map everywhere, notes and editor in panels that close."><b>Overlay</b>Map everywhere; notes and editor can be closed</button>
+        <button type="button" aria-pressed="false" data-img="classic" data-alt="Classic layout, as in the previous versions."><b>Classic</b>The layout of the previous versions</button>
+      </div>
+      <figure class="shot">
+        <img id="layoutShot" src="img/layout_cabina.png" width="1600" height="900" alt="Cockpit layout: big map, with notes, editor and blocks in one column.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap voices">
+    <div>
+      <h2>Three ways to hear the notes</h2>
+      <p class="intro">Choose per stage profile. The mod contains no recorded voice: you bring your own.</p>
+      <ul class="modes">
+        <li><b>Game voice</b>The game's co-driver reads your notes, with its own words.</li>
+        <li><b>Hybrid</b>The game's co-driver, plus your audio where you add it.</li>
+        <li><b>100% custom</b>Only your voice or a Voice Pack. The game's co-driver stays silent.</li>
+      </ul>
+      <p>Phrases can also come from an AI voice service you choose, with your own key.</p>
+    </div>
+    <figure class="shot">
+      <img src="vp_clean.png" alt="The Voice Pack Studio: categories of phrases, recording and levelling.">
+    </figure>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install in a minute</h2>
+    <p class="intro">The setup finds the game by itself and adds UE4SS, the component that loads mods, only if the game does not have it. If you use ACR Daily, the two live together.</p>
+    <ol class="steps">
+      <li><b>Close the game</b>Then download the setup from the releases page.</li>
+      <li><b>Run the setup</b>Press Install. Windows may say "Windows protected your PC": the setup is not signed. Choose "More info", then "Run anyway", only if you downloaded it from this site.</li>
+      <li><b>Open the editor</b>Start the game, enter a special stage, press <kbd>F11</kbd>, then <span class="hl">Open editor</span>.</li>
+    </ol>
+    <div class="cta" style="margin-left:0">
+      <a class="btn" href="https://github.com/Cruz75/acr-pacenote-studio/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download for Windows</a>
+      <small>The release also has the manuals (PDF) and SHA256SUMS.txt to check the files.<br>Step-by-step guide in the <a href="https://github.com/Cruz75/acr-pacenote-studio/wiki">wiki</a>.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h3>Problems and ideas</h3>
+      <p>Open an <a href="https://github.com/Cruz75/acr-pacenote-studio/issues">issue on GitHub</a>: what you were doing, which stage and voice mode, a screenshot and the UE4SS log.</p>
+      <p>Made by Cruz75, with the help of AI coding tools (Claude Code). Design, decisions and in-game testing by Cruz75.</p>
+      <p><a href="https://ko-fi.com/cruz75">Support the project on Ko-fi</a>. Donations are optional and unlock nothing.</p>
+    </div>
+    <div>
+      <h3>Credits</h3>
+      <ul>
+        <li><a href="https://github.com/khanhonthetrack/acr-daily">ACR Daily</a> by Ngoc Khanh Nguyen: acrnative.dll (MIT)</li>
+        <li><a href="https://github.com/UE4SS-RE/RE-UE4SS">UE4SS</a> (MIT)</li>
+        <li><a href="https://www.lua.org/">Lua</a> 5.4.7 (MIT)</li>
+        <li>Fonts: Barlow Semi Condensed and Caveat (<a href="fonts/OFL-Caveat.txt">SIL Open Font License</a>)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Licence</h3>
+      <p>Free of charge. Copyright (c) 2026 Cruz75, <a href="https://github.com/Cruz75/acr-pacenote-studio/blob/main/LICENSE.md">PolyForm Noncommercial 1.0.0</a>: you may use, change and share it for non-commercial purposes; you may not sell it.</p>
+      <p>Assetto Corsa Rally is a trademark of its owners. This site is not affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const shot = document.getElementById("layoutShot");
+  const buttons = document.querySelectorAll(".picker button");
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      for (const o of buttons) o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      shot.src = "img/layout_" + b.dataset.img + ".png";
+      shot.alt = b.dataset.alt;
+    });
+  }
+}
+</script>
+</body>
+</html>

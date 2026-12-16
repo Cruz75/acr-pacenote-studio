@@ -1,4 +1,4 @@
-# ACR Pacenote Studio v0.52 - rigenera lo zip per i tester e, con -Deploy, copia la Web UI nel gioco.
+# ACR Pacenote Studio v0.53 - rigenera lo zip per i tester e, con -Deploy, copia la Web UI nel gioco.
 #   .\tools\build_dist.ps1            -> solo zip   (dist\ACRPacenoteStudio_v<versione>.zip)
 #   .\tools\build_dist.ps1 -Deploy    -> zip + copia web\*.* nella cartella mod del gioco (hot-reload con F5 nell'editor)
 # Non copia mai Scripts\ (Lua/DLL): quelli si copiano a mano (Lua: Alt+F9 in gioco; DLL: solo a gioco chiuso).

@@ -1,4 +1,4 @@
--- ACRPacenoteStudio v0.52.0-beta: Core Engine + 3-Mode Voice Scheduler + Gapless Native Audio/HTTP Bridge
+-- ACRPacenoteStudio v0.53.0-beta: Core Engine + 3-Mode Voice Scheduler + Gapless Native Audio/HTTP Bridge
 -- Completely isolated from v1, v2, and v3.
 -- Uses %LOCALAPPDATA%\PacenoteStudio\ and port 47841.
 
@@ -28,8 +28,8 @@ if SRV_START then
 end
 
 local C = {}
-C.VERSION      = "0.52.0-beta"
-C.TAG          = "[ACRPacenoteStudio v0.52] "
+C.VERSION      = "0.53.0-beta"
+C.TAG          = "[ACRPacenoteStudio v0.53] "
 C.STUDIO_DIR   = STUDIO_DIR
 C.IPC_DIR      = IPC_DIR
 
@@ -1905,11 +1905,11 @@ function C.tick_bridge(dt)
     write_file_safe(IPC_DIR .. "live.json", JSON.encode(live, false))
 end
 
--- Open v0.52 Multimonitor Studio window silently via studio_v05.dll (ZERO black windows!)
+-- Open v0.53 Multimonitor Studio window silently via studio_v05.dll (ZERO black windows!)
 function C.launch_multimonitor()
     if SRV_OPEN then
         pcall(SRV_OPEN)
-        C.say("mod.studio.opened", "Studio v0.52 open! (http://127.0.0.1:47841)")
+        C.say("mod.studio.opened", "Studio v0.53 open! (http://127.0.0.1:47841)")
     else
         C.say("mod.studio.noDll", "studio_v05.dll not loaded — check Scripts/studio_v05.dll")
     end

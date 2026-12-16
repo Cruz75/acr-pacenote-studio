@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52.0-beta — Main Studio Controller
+// ACR Pacenote Studio v0.53.0-beta — Main Studio Controller
 // Features: Universal Voice Packs (126 stock + unlimited custom tokens, bulk multi-format/folder import, .zip share),
 // Gapless 0ms audio playback, Always-on-Top + Opacity window controls, In-Game HUD badge corner, Clear Stage & full v2/v3 map/recce suite.
 
@@ -2431,7 +2431,7 @@
     const entries = [];
     const manifestObj = normalizeManifest(state.vpModalManifest, pack);
     manifestObj.exportedAt = new Date().toISOString();
-    manifestObj.studioVersion = "0.52.0-beta";
+    manifestObj.studioVersion = "0.53.0-beta";
     entries.push({
       name: "pack.json",
       data: new TextEncoder().encode(JSON.stringify(manifestObj, null, 2)),
@@ -3267,7 +3267,7 @@
 
   $("btnExport").addEventListener("click", () => {
     const payload = {
-      version: "0.52.0-beta",
+      version: "0.53.0-beta",
       table: state.tableName,
       profile: state.activeProfile,
       voice_mode: state.voiceMode,

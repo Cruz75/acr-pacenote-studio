@@ -1,0 +1,32 @@
+/* ACR Pacenote Studio v0.53 — "About" in the status bar and its panel, the same in every layout (classic included).
+   The group sits on the right, next to the shortcuts: nothing of the classic page moves. */
+.about-box { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 12px; flex-shrink: 0; }
+.about-box [hidden], .about-panel [hidden] { display: none !important; }
+.about-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 4px;
+  font: inherit; font-size: 11px; line-height: 1; padding: 3px 8px; cursor: pointer;
+}
+.about-btn:hover, .about-btn:focus-visible { color: var(--text); border-color: var(--muted); }
+.update-note {
+  color: #fdba74; font-weight: 700; text-decoration: none; border: 1px solid rgba(249, 115, 22, 0.5);
+  background: rgba(249, 115, 22, 0.14); border-radius: 4px; padding: 2px 8px; white-space: nowrap;
+}
+.update-note:hover { background: rgba(249, 115, 22, 0.25); }
+.update-hide { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.update-hide:hover { color: var(--text); }
+
+.about-panel {
+  position: fixed; inset: auto 12px 36px auto; margin: 0; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100vh - 60px); overflow: auto;
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); font-size: 12.5px; line-height: 1.45;
+}
+.about-panel h3 { font-size: 14px; margin-bottom: 6px; }
+.about-panel h3 span { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.about-panel p { margin-bottom: 10px; color: var(--muted); }
+.about-switch { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 4px; }
+.about-state { font-size: 11.5px; min-height: 1em; }
+.about-links { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 10px; }
+.about-links a { color: var(--cyan); text-decoration: none; padding: 4px 0; }
+.about-links a:hover { text-decoration: underline; }
+.about-links a.about-support { color: #fdba74; font-weight: 700; }
+.about-panel .about-small { font-size: 11px; margin-bottom: 0; }

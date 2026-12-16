@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52 — "⚡ Note automatiche" panel: style, rules, live preview on the map, voice of the pack.
+// ACR Pacenote Studio v0.53 — "⚡ Note automatiche" panel: style, rules, live preview on the map, voice of the pack.
 // The notes are made by autonotes.js. Nothing changes in the stage until "Crea note" is pressed.
 
 window.initAutoNotesUI = function initAutoNotesUI(ctx) {

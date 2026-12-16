@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52 — Automatic notes: from the shape of the road to co-driver calls.
+// ACR Pacenote Studio v0.53 — Automatic notes: from the shape of the road to co-driver calls.
 // Pure functions, no DOM and no game: analyze (road -> corners, crests, speed) -> evaluate (how much each one matters, and why)
 // -> compose (style -> notes {at, len, tokens, link, desc} + why). Checked against the game's own notes by tools/tests/autonotes.cjs.
 

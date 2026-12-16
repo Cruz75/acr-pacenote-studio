@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52 — Built-in Mic Recorder, Rally Intercom DSP, Multi-Format Audio Import, WAV Encoder & AI TTS
+// ACR Pacenote Studio v0.53 — Built-in Mic Recorder, Rally Intercom DSP, Multi-Format Audio Import, WAV Encoder & AI TTS
 // Zero external dependencies: pure Web Audio API + standard fetch().
 
 window.AUDIO_DSP = (() => {

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACR Pacenote Studio v0.52 beta — Universal Voice Pack & Multimonitor Suite</title>
+  <title>ACR Pacenote Studio v0.53 beta — Universal Voice Pack & Multimonitor Suite</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="layouts.css" />
+  <link rel="stylesheet" href="about.css" />
   <script src="layout.js"></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
         <img src="icon.png" alt="" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">Pacenote Studio</span>
-          <span class="brand-sub">ACR · 0.52 beta</span>
+          <span class="brand-sub">ACR · 0.53 beta</span>
         </div>
         <span id="connBadge" class="badge badge-off" title="Waiting for the game" data-i18n-title="top.waiting">OFFLINE</span>
       </div>
@@ -366,6 +367,11 @@
     <!-- STATUS FOOTER -->
     <footer class="statusbar">
       <span id="statusText" data-i18n="status.ready">Ready — Open a stage in Assetto Corsa Rally to begin (F11 in game).</span>
+      <span id="aboutBox" class="about-box">
+        <a id="updateNote" class="update-note" target="_blank" rel="noopener noreferrer" hidden></a>
+        <button id="btnUpdateHide" class="update-hide" title="Hide until the next version" data-i18n-title="about.hideTitle" hidden>✕</button>
+        <button id="btnAbout" class="about-btn" popovertarget="aboutPanel" title="Version, updates, guide and support" data-i18n-title="about.btnTitle" data-i18n="about.btn">About</button>
+      </span>
       <span id="shortcutHint" class="muted" data-i18n="status.shortcuts">Click map = Camera · Drag pin = Move · Right click = New note · Alt+F6 = Bookmark · Ctrl+F6 = Voice bookmark</span>
     </footer>
   </div>
@@ -399,6 +405,21 @@
       <h3 data-i18n="set.keys">Keyboard shortcuts</h3>
       <p class="set-keys" data-i18n-html="set.keysList"><b>Ctrl+S</b> Save · <b>Ctrl+Enter</b> Apply Live · <b>Space</b> Listen · <b>N</b> Note here · <b>Del</b> Delete note · <b>↑ ↓</b> Previous / next note · <b>Ctrl+Z / Ctrl+Y</b> Undo / Redo</p>
     </section>
+  </div>
+
+  <!-- ABOUT, from the status bar, in every layout (about.js) -->
+  <div id="aboutPanel" class="about-panel" popover>
+    <h3>ACR Pacenote Studio <span id="aboutVersion"></span></h3>
+    <p data-i18n="about.free">Free and unofficial, made by players for players.</p>
+    <label class="about-switch"><input type="checkbox" id="chkUpdates" checked /> <span data-i18n="about.check">Check for new versions</span></label>
+    <p id="updateState" class="about-state"></p>
+    <div class="about-links">
+      <a href="https://github.com/Cruz75/acr-pacenote-studio/wiki" target="_blank" rel="noopener noreferrer" data-i18n="about.wiki">Guide (wiki)</a>
+      <a href="https://github.com/Cruz75/acr-pacenote-studio/issues" target="_blank" rel="noopener noreferrer" data-i18n="about.issue">Report a problem or an idea</a>
+      <a href="https://github.com/Cruz75/acr-pacenote-studio/releases" target="_blank" rel="noopener noreferrer" data-i18n="about.releases">All versions</a>
+      <a id="lnkSupport" class="about-support" target="_blank" rel="noopener noreferrer" data-i18n="about.support" hidden>Support the project</a>
+    </div>
+    <p class="about-small" data-i18n="about.privacy">To check for new versions the editor asks GitHub for the list of releases, at most once a day. It downloads nothing by itself.</p>
   </div>
 
   <!-- CALL TIMING of the new layouts, from the rail of the map -->
@@ -600,6 +621,7 @@
   <input id="vpZipImportInput" type="file" accept=".zip" class="hidden" />
 
   <script src="i18n.js"></script>
+  <script src="about.js"></script>
   <script src="tokens.js"></script>
   <script src="audio_dsp.js"></script>
   <script src="zip_util.js"></script>

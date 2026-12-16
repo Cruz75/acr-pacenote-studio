@@ -146,6 +146,9 @@ old("V041", "active_profiles.json", "rotto {")
 old("V042", "bookmarks.json", '{"DT_A":[],"DT_B":[{"id":"2","m":20,"text":"b42"}]}')
 old("V041", "bookmarks.json", '{"DT_A":[{"id":"1","m":10,"text":"a41"}],"DT_B":[{"id":"3","m":30,"text":"b41"}]}')
 
+-- The core that main.lua loads, to look at its state where the fake game cannot (the free camera is not simulated)
+local CORE_SEEN
+do local df = dofile; dofile = function(p) local r = df(p); if tostring(p):find("studio_core_v05", 1, true) then CORE_SEEN = r end; return r end end
 dofile("/mod/main.lua")
 do
   local a, b = J.decode(slurp("active_profiles.json")), J.decode(slurp("bookmarks.json"))
@@ -239,7 +242,7 @@ ok("rientrando i segnalibri ci sono, con la nota finita dopo", #stage().bookmark
 cmd('{"op":"bm_delete","id":"' .. stage().bookmarks[2].id .. '"}')
 ok("eliminato con il suo audio", #stage().bookmarks == 3 and slurp("audio\\" .. name .. ".wav") == nil)
 KEYS.F11(); run(0.2)
-ok("barra F11: solo editor, segnalibri e chiudi", button("OPEN EDITOR") and button("+ BOOKMARK") and button("+ VOICE NOTE") and button("DELETE LAST") and button("X") and not (button("GAME VOICE") or button("RECCE") or button("HOOD") or button("50m")) and true)
+ok("barra F11: editor, torna in auto, segnalibri e chiudi", button("OPEN EDITOR") and button("BACK TO CAR") and button("+ BOOKMARK") and button("+ VOICE NOTE") and button("DELETE LAST") and button("X") and not (button("GAME VOICE") or button("RECCE") or button("HOOD") or button("50m")) and true)
 local del = button("DELETE LAST"); del.down = true; run(0.04); del.down = false; del.hover = true; run(0.04)
 ok("Elimina ultimo dalla barra", #stage().bookmarks == 2 and slurp("audio\\" .. n20 .. ".wav") == nil)
 KEYS.F11(); run(0.1)
@@ -319,22 +322,22 @@ REPLAY = false; NOTE_END = 0; new_world(); stock_table(); run(2)
 local function badge() for i = #WIDGETS, 1, -1 do local w = WIDGETS[i]; if not w.gone and type(w.text) == "string" and (w.text:find("^PS 0") or w.text:find(" · ", 1, true)) then return w.text end end end
 for _, mode in ipairs({ "native", "hybrid", "custom" }) do
   cmd('{"op":"save_profile","profile":"Gara ' .. mode .. '","notes":[{"at":300,"len":40,"tokens":["Right3"]}],"voice_mode":"' .. mode .. '","voice_pack":"Pack","timing_mode":"normal"}'); run(2.5)
-  ok("icona, voce " .. mode .. ": nome del profilo", badge() == "PS 0.52 · Gara " .. mode, badge())
+  ok("icona, voce " .. mode .. ": nome del profilo", badge() == "PS 0.53 · Gara " .. mode, badge())
 end
 cmd('{"op":"set_voice_settings","voice_mode":"hybrid"}'); run(0.1)
-ok("voce cambiata senza salvare: asterisco", badge() == "PS 0.52 · Gara custom *", badge())
+ok("voce cambiata senza salvare: asterisco", badge() == "PS 0.53 · Gara custom *", badge())
 cmd('{"op":"load_profile","profile":"Gara custom"}'); run(0.1)
-ok("profilo ricaricato: niente asterisco", badge() == "PS 0.52 · Gara custom", badge())
+ok("profilo ricaricato: niente asterisco", badge() == "PS 0.53 · Gara custom", badge())
 cmd('{"op":"sync_notes","notes":[{"at":310,"len":40,"tokens":["Right3"]}]}'); run(0.1)
-ok("nota cambiata senza salvare: asterisco", badge() == "PS 0.52 · Gara custom *", badge())
+ok("nota cambiata senza salvare: asterisco", badge() == "PS 0.53 · Gara custom *", badge())
 cmd('{"op":"save_profile","profile":"Gara custom","voice_mode":"custom"}'); run(0.1)
-ok("salvato: niente asterisco", badge() == "PS 0.52 · Gara custom", badge())
+ok("salvato: niente asterisco", badge() == "PS 0.53 · Gara custom", badge())
 cmd('{"op":"restore_stock"}'); run(0.1)
-ok("originali: Stock", badge() == "PS 0.52 · Stock", badge())
+ok("originali: Stock", badge() == "PS 0.53 · Stock", badge())
 cmd('{"op":"set_voice_settings","voice_mode":"custom"}'); run(0.1)
-ok("originali con voce 100% Custom rimasta: Stock *", badge() == "PS 0.52 · Stock *", badge())
+ok("originali con voce 100% Custom rimasta: Stock *", badge() == "PS 0.53 · Stock *", badge())
 cmd('{"op":"save_profile","profile":"' .. ("è"):rep(40) .. '","voice_mode":"native"}'); run(0.1)
-ok("nome lunghissimo: tagliato senza rompere gli accenti", badge() == "PS 0.52 · " .. ("è"):rep(32) .. "…", badge())
+ok("nome lunghissimo: tagliato senza rompere gli accenti", badge() == "PS 0.53 · " .. ("è"):rep(32) .. "…", badge())
 cmd('{"op":"save_profile","profile":"Gara","voice_mode":"hybrid"}'); run(0.1)
 
 -- pulsanti delle periferiche: stesse azioni della tastiera, una volta per pressione
@@ -353,7 +356,7 @@ ok("pulsante elimina ultimo", #stage().bookmarks == 1 and badge() == "Gara · DE
 PRESSED.dellast = true; run(0.2); PRESSED.dellast = true; run(0.2)
 ok("niente da eliminare: detto", #stage().bookmarks == 0 and badge() == "Gara · NO BOOKMARKS", badge())
 PRESSED.bar = true; run(2.5)
-ok("pulsante barra: aperta, e l'icona resta", button("OPEN EDITOR") and badge() == "PS 0.52 · Gara", badge())
+ok("pulsante barra: aperta, e l'icona resta", button("OPEN EDITOR") and badge() == "PS 0.53 · Gara", badge())
 
 -- mouse: la radice della barra copre lo schermo e non deve prendere i clic del gioco
 local function bar_root() for i = #WIDGETS, 1, -1 do local w = WIDGETS[i]; if w.path == "/Script/UMG.UserWidget" and not w.gone and w.vis ~= 3 then return w end end end
@@ -373,12 +376,22 @@ ok("cambio di schermata con la barra aperta: il mouse del menu resta", PC.bShowM
 PC = nil
 
 STAGE = false; new_world(); run(2.5)
-ok("fuori dalla prova: nessun nome", badge() == "PS 0.52 · F11", badge())
+ok("fuori dalla prova: nessun nome", badge() == "PS 0.53 · F11", badge())
 local saved = slurp("bookmarks.json")
 PRESSED.bookmark, PRESSED.voice, PRESSED.dellast = true, true, true; run(0.3)
 ok("pulsanti fuori dalla prova: nessun effetto", slurp("bookmarks.json") == saved)
 STAGE = true; OLD_DLL = true; KEYS["ALT+F9"](); run(2); PRESSED.bookmark = true; run(0.3)
 ok("DLL vecchia: pulsanti ignorati, il resto funziona", slurp("bookmarks.json") == saved and stage().table_name == "DT_Test")
+
+-- BACK TO CAR in the F11 bar (0.53). Last, so the time it takes does not move the checks above
+KEYS.F11(); run(0.2)
+local function press(label) local b = button(label); b.down = true; run(0.04); b.down = false; b.hover = true; run(0.04); b.hover = false end
+press("BACK TO CAR"); run(0.2)
+ok("Torna in auto dalla barra, già in auto: non cambia niente", CORE_SEEN.recce_active == false and button("OPEN EDITOR") ~= nil)
+CORE_SEEN.recce_active, CORE_SEEN.auto_fly_kmh = true, 60.0 -- in free camera, flying (the fake game cannot spawn the camera)
+press("BACK TO CAR"); run(0.2)
+ok("Torna in auto dalla barra: finisce ricognizione e volo", CORE_SEEN.recce_active == false and CORE_SEEN.auto_fly_kmh == 0 and button("BACK TO CAR") ~= nil)
+KEYS.F11(); run(0.2)
 for _, l in ipairs(LOG) do if l:lower():find("error") or l:find("Errore") then fails = fails + 1; say("LOG: " .. l) end end
 say(fails == 0 and "\nTUTTO OK" or ("\n" .. fails .. " PROBLEMI"))
 `;

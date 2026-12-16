@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52 — layouts of the editor, chosen by the user (Layout button).
+// ACR Pacenote Studio v0.53 — layouts of the editor, chosen by the user (Layout button).
 // Only where things are shown: no logic of the Studio here. "classic" is the page as written in index.html (styles.css);
 // the others add layouts.css and move some controls, the same elements, into the slots of the top bar, of the map and of
 // the menus. Going back to classic puts each one where it was. The keyboard shortcuts only press existing buttons.

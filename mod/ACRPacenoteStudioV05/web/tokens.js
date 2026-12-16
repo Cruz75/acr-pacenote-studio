@@ -1,4 +1,4 @@
-// ACR Pacenote Studio v0.52 — Complete 126-token catalog + Universal Voice Pack Custom:* support + Quick Macros
+// ACR Pacenote Studio v0.53 — Complete 126-token catalog + Universal Voice Pack Custom:* support + Quick Macros
 
 window.PACENOTE_TOKENS = (() => {
   const I = window.I18N;

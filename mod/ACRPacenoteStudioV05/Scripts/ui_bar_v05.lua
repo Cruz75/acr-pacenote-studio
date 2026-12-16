@@ -1,4 +1,4 @@
--- ACRPacenoteStudio v0.52.0-beta: Compact In-Game Bar (F11) + Unobtrusive Active Status Badge
+-- ACRPacenoteStudio v0.53.0-beta: Compact In-Game Bar (F11) + Unobtrusive Active Status Badge
 -- The passive HUD badge uses HitTestInvisible (ESlateVisibility = 3) so it NEVER blocks mouse clicks or game buttons.
 
 local UEHelpers = require("UEHelpers")
@@ -213,7 +213,7 @@ local function build_badge(pos_key)
         badge_dot_tb:SetVisibility(3)
         add_child(row, badge_dot_tb, { pad = { 0, 0, 5, 0 } })
 
-        badge_txt_tb = make_text(tree, "PS 0.52 [F11]", 10, "CBD5E1", "SemiBold")
+        badge_txt_tb = make_text(tree, "PS 0.53 [F11]", 10, "CBD5E1", "SemiBold")
         badge_txt_tb:SetVisibility(3)
         add_child(row, badge_txt_tb)
 
@@ -249,7 +249,7 @@ local function tick_badge(wa)
     if CORE and CORE.table_name then
         name = first_letters(CORE.active_profile or "Stock", 32) .. (CORE.modified and " *" or "")
     end
-    local txt = "PS 0.52 · " .. (name or "F11")
+    local txt = "PS 0.53 · " .. (name or "F11")
     local flash = CORE and CORE.flash
     local news = nil
     if rec then
@@ -309,6 +309,8 @@ function BAR.rebuild()
         local gap = { pad = { 0, 0, 4, 0 } }
 
         add_child(row, reg_btn(tree, "OPEN EDITOR", "0284C7", "0EA5E9", function() CORE.launch_multimonitor() end), gap)
+        -- Same as "Back to Car" in the editor: ends the free camera and the flight (does nothing when already in the car)
+        add_child(row, reg_btn(tree, "BACK TO CAR", "C2410C", "EA580C", function() CORE.exit_recce() end), gap)
         add_child(row, reg_btn(tree, "+ BOOKMARK", "15803D", "16A34A", function() CORE.add_bookmark() end), gap)
         bar_rec = CORE.rec ~= nil
         add_child(row, reg_btn(tree, bar_rec and "STOP VOICE NOTE" or "+ VOICE NOTE", bar_rec and "B91C1C" or "A16207", "CA8A04", function()
