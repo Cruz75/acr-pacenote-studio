@@ -3,12 +3,10 @@ ACR PACENOTE STUDIO v0.53.0-beta - VERSIONE DI PROVA
 
 Editor per le note del navigatore di Assetto Corsa Rally: modifichi le note
 delle prove speciali su una mappa 2D e usi la voce del gioco, la tua o un
-Voice Pack. È una beta: qualcosa può non funzionare o far chiudere il gioco.
+Voice Pack. È una beta: qualcosa può non funzionare o far chiudere il gioco. 
 
 Progetto NON UFFICIALE, non affiliato né approvato da Supernova Games Studios,
-Kunos Simulazioni, 505 Games o Valve. Modifica il gioco mentre è in esecuzione e
-le condizioni d'uso del gioco non lo consentono senza il permesso scritto di 505
-Games: lo usi a tuo rischio.
+Kunos Simulazioni, 505 Games o Valve. lo usi a tuo rischio.
 
 Gratuito. Licenza: PolyForm Noncommercial 1.0.0 (LICENSE.md). I componenti di
 altri hanno la loro licenza (file LICENZA_*.txt).
