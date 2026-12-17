@@ -6,9 +6,7 @@ the special stages on a 2D map and use the game voice, your own, or a Voice
 Pack. This is a beta: something may not work, or may crash the game.
 
 UNOFFICIAL project, not affiliated with or endorsed by Supernova Games Studios,
-Kunos Simulazioni, 505 Games or Valve. It changes the game while it runs, and the
-game's licence terms do not allow that without 505 Games' written consent: use it
-at your own risk.
+Kunos Simulazioni, 505 Games or Valve. Use it at your own risk.
 
 Free of charge. Licence: PolyForm Noncommercial 1.0.0 (LICENSE.md). Parts made by
 others keep their own licence (the LICENZA_*.txt files).
